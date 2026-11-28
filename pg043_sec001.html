@@ -17,6 +17,14 @@
 
     <style>
       body, p, h1, h2, h3, h4, h5, h6, span, div, button, input, textarea, select { font-family: 'Atkinson Hyperlegible','Merriweather',sans-serif; }
+      html { scroll-padding-bottom: 10rem; }
+      main { padding-bottom: 10rem; }
+      #content :is(input, textarea, select, button) { scroll-margin-bottom: 10rem; }
+      @media (max-width: 640px) {
+        html { scroll-padding-bottom: 12rem; }
+        main { padding-bottom: 12rem; }
+        #content :is(input, textarea, select, button) { scroll-margin-bottom: 12rem; }
+      }
     </style></head>
 
 <body class="min-h-screen flex items-center justify-center">
@@ -27,7 +35,7 @@
 
     <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
-    <script src="./assets/offline-preloader.js?v=39"></script>
+    <script src="./assets/offline-preloader.js?v=40"></script>
     <script src="./assets/scorm.js"></script>
     <script src="./assets/reading-audio-supplement.js?v=3"></script>
     <script src="./assets/matrix-blank-input-overrides.js?v=2"></script>

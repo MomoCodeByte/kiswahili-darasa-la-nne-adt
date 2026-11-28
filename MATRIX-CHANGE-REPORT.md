@@ -36,9 +36,19 @@
 
 Maagizo yanayofanana katika `pg007`, `pg027`, `pg028`, `pg038`, `pg047`, `pg075`, `pg080`, `pg082`, `pg086` na `pg100` yamesasishwa pia ili ujumuishi usiishie kwenye mifano ya matrix.
 
+## Marekebisho ya ukaguzi wa ufikivu
+
+| Tatizo | Faili | Marekebisho | Hali |
+|---|---|---|---|
+| Nafasi ya vidhibiti | `pg043_sec001.html` | Nafasi ya chini na scroll margin zimeongezwa ili kitufe cha Tuma na urambazaji visifunike swali la mwisho kwenye simu. | PASS |
+| Mrejesho kwa mwanafunzi | `assets/interface_translations/sw-TZ/interface_translations.json` | Ujumbe wa kuhifadhi, kukubali, majibu tupu na majibu ya kuhakikiwa umetafsiriwa kwa Kiswahili. | PASS |
+| Jedwali linalofikika | `pg011_sec001.html`, `assets/table-accessibility.js` | Vichwa vya safu na mistari, `scope`, `headers`, vitambulisho na maelezo ya jedwali vimeongezwa. | PASS |
+
 ## Uthibitishaji
 
 - Maandishi mapya yamehifadhiwa katika HTML, `texts.json` na easy-read; si nyongeza za UI pekee.
 - Hakuna duplicate HTML IDs kwenye kurasa za matrix.
 - UI imehakikiwa kwa maandishi jumuishi, jedwali la chaguo 7, NDIYO/HAPANA, shairi, vitendawili 10 na msamiati wa maneno 6.
+- `pg043_sec001.html` imehakikiwa kwenye viewport ya simu ya 390 × 844 bila mgongano kati ya swali la mwisho, kitufe cha Tuma na urambazaji.
+- Jedwali zote mbili za `pg011_sec001.html` zimehakikiwa katika DOM iliyotolewa: zina vichwa vya safu, vichwa vya mistari na uhusiano wa `headers` kwa seli za data na vidhibiti.
 - Audio MP3 za zamani bado hazijarekodiwa upya kwa sentensi zilizobadilishwa.
