@@ -282,7 +282,7 @@ async function main() {
   const css = args.injectCss ? fs.readFileSync(path.resolve(args.injectCss), "utf8") : null;
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch({ headless: true, executablePath: browserExecutable() });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, serviceWorkers: "block" });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   const records = [];
   const allFindings = [];
   let nextIndex = 0;
@@ -302,7 +302,7 @@ async function main() {
           let loadError = null;
           diagnostics.length = 0;
           try {
-            await page.goto(url, { waitUntil: "commit", timeout: 90000 });
+            await page.goto(url, { waitUntil: "domcontentloaded", timeout: 90000 });
             await page.locator("#nav-container > [role='group']").first().waitFor({ state: "visible", timeout: args.loadTimeout });
             await page.waitForFunction(() => {
               const content = document.querySelector("#content");
