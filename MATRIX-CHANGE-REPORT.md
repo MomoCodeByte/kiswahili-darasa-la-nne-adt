@@ -44,11 +44,25 @@ Maagizo yanayofanana katika `pg007`, `pg027`, `pg028`, `pg038`, `pg047`, `pg075`
 | Mrejesho kwa mwanafunzi | `assets/interface_translations/sw-TZ/interface_translations.json` | Ujumbe wa kuhifadhi, kukubali, majibu tupu na majibu ya kuhakikiwa umetafsiriwa kwa Kiswahili. | PASS |
 | Jedwali linalofikika | `pg011_sec001.html`, `assets/table-accessibility.js` | Vichwa vya safu na mistari, `scope`, `headers`, vitambulisho na maelezo ya jedwali vimeongezwa. | PASS |
 
+## Mwonekano kwenye ukubwa tofauti wa skrini
+
+| Eneo | Faili | Marekebisho | Hali |
+|---|---|---|---|
+| Paneli ya chini | `assets/book-consistency.css` | Paneli ya usomaji, vidhibiti vya zoezi na kitufe cha menyu vinajipanga katika mstari mmoja au miwili kulingana na upana wa skrini; hakuna kitufe kinachotoka nje ya viewport. | PASS |
+| Maudhui ya ukurasa | `assets/book-consistency.css` | Jedwali, sehemu za kujaza, lebo, flex layouts na maandishi marefu sasa hupungua, hufungika au kuscroll ndani ya kontena bila kuongeza horizontal overflow. | PASS |
+| Nafasi ya mwisho | `assets/book-consistency.css` | Safe-area na nafasi ya chini zimeongezwa ili maudhui ya mwisho yaweze kusogezwa juu ya paneli za kudumu. | PASS |
+| Ukurasa uliokatika | `pg010_sec001.html` | HTML iliyokuwa imekatika katikati ya CSS imerejeshwa ikiwa kamili pamoja na scripts za reader. | PASS |
+| Uanzishaji wa reader | `assets/inclusive-language.js` | Observer ya marekebisho ya lugha imewekewa debounce na hutenganishwa wakati wa mabadiliko yake mwenyewe ili isizuie paneli ya chini. | PASS |
+| Offline startup | `assets/offline-preloader.js`, `assets/offline-preloader-data.js`, `assets/offline-timecodes.js` | Data kubwa ya offline na timecodes sasa hupakiwa tu kwenye `file://`; toleo la mtandaoni halipotezi muda ku-parse cache isiyotumika. | PASS |
+| Ukaguzi wa kurudia | `tools/audit_responsive_reader.mjs` | Ukaguzi wa viewport, overflow, touch targets, dock overlap na bottom clearance umeongezwa kwa matumizi ya baadae. | PASS |
+
 ## Uthibitishaji
 
 - Maandishi mapya yamehifadhiwa katika HTML, `texts.json` na easy-read; si nyongeza za UI pekee.
 - Hakuna duplicate HTML IDs kwenye kurasa za matrix.
 - UI imehakikiwa kwa maandishi jumuishi, jedwali la chaguo 7, NDIYO/HAPANA, shairi, vitendawili 10 na msamiati wa maneno 6.
 - `pg043_sec001.html` imehakikiwa kwenye viewport ya simu ya 390 × 844 bila mgongano kati ya swali la mwisho, kitufe cha Tuma na urambazaji.
+- Kurasa 193 zilizochapishwa zimehakikiwa kwenye viewport nne: 320 × 568, 390 × 844, 768 × 1024 na 1280 × 800. Vipimo 772 vimepita bila finding ya responsiveness.
+- Uendeshaji wa `file://` umehakikiwa kwenye 390 × 844: reader imekamilisha loading, paneli ya chini imebaki ndani ya viewport, hakuna horizontal overflow, na timecodes za offline zimepakiwa bila JavaScript error.
 - Jedwali zote mbili za `pg011_sec001.html` zimehakikiwa katika DOM iliyotolewa: zina vichwa vya safu, vichwa vya mistari na uhusiano wa `headers` kwa seli za data na vidhibiti.
 - Audio MP3 za zamani bado hazijarekodiwa upya kwa sentensi zilizobadilishwa.

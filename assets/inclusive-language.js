@@ -117,7 +117,30 @@
     }
   };
 
+  let pendingFrame = 0;
+  const observer = new MutationObserver(() => {
+    if (pendingFrame) return;
+    pendingFrame = window.requestAnimationFrame(() => {
+      pendingFrame = 0;
+      observer.disconnect();
+      try {
+        apply();
+      } finally {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+    });
+  });
+
   apply();
-  window.addEventListener('adt:languageChanged', apply);
-  new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
+  observer.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('adt:languageChanged', () => {
+    if (pendingFrame) window.cancelAnimationFrame(pendingFrame);
+    pendingFrame = 0;
+    observer.disconnect();
+    try {
+      apply();
+    } finally {
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  });
 })();

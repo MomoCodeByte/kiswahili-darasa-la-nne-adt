@@ -7,7 +7,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PRELOADER = ROOT / "assets" / "offline-preloader.js"
+PRELOADER = ROOT / "assets" / "offline-preloader-data.js"
+TIMECODE_BUNDLE = ROOT / "assets" / "offline-timecodes.js"
+TIMECODE_KEY = "./content/i18n/sw-TZ/timecode/timecode_output.json"
 
 JSON_RESOURCES = (
     "assets/config.json",
@@ -15,7 +17,10 @@ JSON_RESOURCES = (
 )
 
 TEXT_RESOURCES = (
+    "assets/book-consistency.css",
     "assets/table-accessibility.js",
+    "assets/inclusive-language.js",
+    "pg010_sec001.html",
     "pg011_sec001.html",
     "pg043_sec001.html",
 )
@@ -26,6 +31,13 @@ def main() -> None:
     marker = "var INLINE = "
     start = source.index(marker) + len(marker)
     inline, consumed = json.JSONDecoder().raw_decode(source[start:])
+
+    timecodes = inline.pop(TIMECODE_KEY, None)
+    if timecodes is None:
+        bundle_source = TIMECODE_BUNDLE.read_text(encoding="utf-8-sig")
+        bundle_marker = "window.__ADT_OFFLINE_TIMECODES__ = "
+        bundle_start = bundle_source.index(bundle_marker) + len(bundle_marker)
+        timecodes, _ = json.JSONDecoder().raw_decode(bundle_source[bundle_start:])
 
     for relative_path in JSON_RESOURCES:
         inline[f"./{relative_path}"] = json.loads(
@@ -42,8 +54,18 @@ def main() -> None:
         source[:start] + payload + source[start + consumed :],
         encoding="utf-8",
     )
+    TIMECODE_BUNDLE.write_text(
+        "// Loaded lazily on file:// so the reader can start without parsing "
+        "the full timing map.\nwindow.__ADT_OFFLINE_TIMECODES__ = "
+        + json.dumps(timecodes, ensure_ascii=False, separators=(",", ":"))
+        + ";\n",
+        encoding="utf-8",
+    )
 
-    print(f"Refreshed {len(JSON_RESOURCES) + len(TEXT_RESOURCES)} offline resources.")
+    print(
+        f"Refreshed {len(JSON_RESOURCES) + len(TEXT_RESOURCES)} offline resources "
+        "and split the timecode map for lazy file:// loading."
+    )
 
 
 if __name__ == "__main__":
