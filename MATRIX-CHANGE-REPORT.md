@@ -49,7 +49,7 @@ Maagizo yanayofanana katika `pg007`, `pg027`, `pg028`, `pg038`, `pg047`, `pg075`
 | Eneo | Faili | Marekebisho | Hali |
 |---|---|---|---|
 | Paneli ya chini | `assets/book-consistency.css` | Imefuata muundo wa kitabu cha rejea cha Kuandika Darasa la Pili: simu ina mstari mmoja wa pikseli 52 wenye menyu, nyuma, namba ya ukurasa, mbele na menyu ya ufikivu; kuanzia pikseli 768 paneli kamili hubaki mstari mmoja. | PASS |
-| Zana za simu | `assets/accessibility-foundation.js` | Kamusi, usomaji wa sauti, lugha ya ishara, lugha na mipangilio zimehamishwa kwenye toolbar inayofunguliwa kwa kitufe cha ufikivu ili zisitoweke wakati paneli kuu imefupishwa. Escape na kubadilisha ukubwa hufunga toolbar hiyo kwa usahihi. | PASS |
+| Zana za simu | `assets/accessibility-foundation.js`, `assets/interface_translations/sw-TZ/interface_translations.json` | Kitufe cha ufikivu hufungua bottom sheet yenye kishikio, kichwa na gridi ya safu mbili kwa Kamusi, Matini kwenye sauti, Lugha ya alama, Lugha na Mipangilio. Lebo ya mkono na tooltip yake pia ni “Lugha ya alama”. Escape na kubadilisha ukubwa hufunga paneli hiyo kwa usahihi. | PASS |
 | Maudhui ya ukurasa | `assets/book-consistency.css` | Jedwali, sehemu za kujaza, lebo, flex layouts na maandishi marefu sasa hupungua, hufungika au kuscroll ndani ya kontena bila kuongeza horizontal overflow. | PASS |
 | Nafasi ya mwisho | `assets/book-consistency.css` | Safe-area na nafasi ya chini zimeongezwa ili maudhui ya mwisho yaweze kusogezwa juu ya paneli za kudumu. | PASS |
 | Ukurasa uliokatika | `pg010_sec001.html` | HTML iliyokuwa imekatika katikati ya CSS imerejeshwa ikiwa kamili pamoja na scripts za reader. | PASS |

@@ -110,9 +110,14 @@
     event.stopImmediatePropagation();
     const tools = trigger.parentElement;
     if (tools) {
+      const mobileLabels = ['Kamusi', 'Matini kwenye sauti', 'Lugha ya alama', 'Lugha', 'Mipangilio'];
+      [...tools.querySelectorAll(':scope > button')].forEach((button, index) => {
+        button.dataset.mobileToolsLabel = mobileLabels[index] || button.getAttribute('aria-label') || '';
+      });
       tools.id ||= 'adt-mobile-reader-tools';
-      tools.setAttribute('role', 'toolbar');
-      tools.setAttribute('aria-label', 'Zana za kisomaji');
+      tools.setAttribute('role', 'dialog');
+      tools.setAttribute('aria-modal', 'false');
+      tools.setAttribute('aria-label', 'Menyu ya ufikivu');
       trigger.setAttribute('aria-controls', tools.id);
     }
     trigger.setAttribute('aria-expanded', 'true');

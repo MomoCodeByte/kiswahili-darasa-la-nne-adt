@@ -296,32 +296,107 @@ body[nav-position="bottom"] #content {
   body[data-mobile-reader-tools="open"]
     #nav-container > [role="group"][class~="bottom-0"] > .order-3 {
     position: fixed !important;
-    inset-inline: 0.25rem !important;
-    bottom: calc(var(--adt-reader-dock-height) + env(safe-area-inset-bottom, 0px) + 4.5rem) !important;
+    inset-inline: 0 !important;
+    bottom: 0 !important;
     z-index: 60 !important;
-    display: flex !important;
+    display: grid !important;
     flex: 0 0 auto !important;
-    width: calc(100vw - 0.5rem) !important;
-    max-width: calc(100vw - 0.5rem) !important;
-    height: 3.25rem !important;
-    justify-content: center !important;
-    gap: 0.25rem !important;
-    padding: 0.25rem !important;
-    border-radius: 0.5rem !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, minmax(2.75rem, auto)) !important;
+    align-content: start !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: calc(13.75rem + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 0.125rem 1rem !important;
+    padding: 4.25rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 1.25rem 1.25rem 0 0 !important;
     color: var(--popover-foreground) !important;
-    background: color-mix(in oklab, var(--popover) 95%, transparent) !important;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 25%) !important;
+    background: var(--popover) !important;
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 28%) !important;
     backdrop-filter: blur(12px);
+  }
+
+  body[data-mobile-reader-tools="open"]
+    #nav-container > [role="group"][class~="bottom-0"] > .order-3::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 0.3125rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, currentColor 28%, transparent);
+    transform: translateX(-50%);
+  }
+
+  body[data-mobile-reader-tools="open"]
+    #nav-container > [role="group"][class~="bottom-0"] > .order-3::after {
+    content: "Menyu ya ufikivu";
+    position: absolute;
+    top: 2.75rem;
+    left: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
   }
 
   body[data-mobile-reader-tools="open"]
     #nav-container > [role="group"][class~="bottom-0"] > .order-3 > button {
     display: flex !important;
-    flex: 0 0 2.75rem !important;
-    width: 2.75rem !important;
-    min-width: 2.75rem !important;
-    max-width: 2.75rem !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
     height: 2.75rem !important;
+    gap: 0.25rem !important;
+    padding: 0.125rem !important;
+    font-size: 0 !important;
+  }
+
+  body[data-mobile-reader-tools="open"]
+    #nav-container > [role="group"][class~="bottom-0"] > .order-3 > button::after {
+    content: attr(data-mobile-tools-label);
+    max-width: 100%;
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+
+  body[data-mobile-reader-tools="open"]
+    #nav-container > [role="group"][class~="bottom-0"] > .order-3 > button:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body[data-mobile-reader-tools="open"]
+    #nav-container > [role="group"][class~="bottom-0"] > .order-3 > button:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body[data-mobile-reader-tools="open"]
+    #nav-container > [role="group"][class~="bottom-0"] > .order-3 > button:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  body[data-mobile-reader-tools="open"]
+    #nav-container > [role="group"][class~="bottom-0"] > .order-3 > button:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  body[data-mobile-reader-tools="open"]
+    #nav-container > [role="group"][class~="bottom-0"] > .order-3 > button:nth-child(5) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: center !important;
+    width: 50% !important;
   }
 
   #nav-container > [role="group"][class~="bottom-0"] button svg {
