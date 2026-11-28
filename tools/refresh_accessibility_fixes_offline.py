@@ -20,6 +20,7 @@ TEXT_RESOURCES = (
     "assets/book-consistency.css",
     "assets/table-accessibility.js",
     "assets/inclusive-language.js",
+    "assets/accessibility-foundation.js",
     "pg010_sec001.html",
     "pg011_sec001.html",
     "pg043_sec001.html",

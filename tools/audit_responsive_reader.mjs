@@ -255,7 +255,9 @@ function findings(file, viewport, result) {
   if (result.readerDock && (result.readerDock.left < -1.5 || result.readerDock.right > result.viewport.width + 1.5)) {
     add("reader-dock-offscreen", "Reader control dock extends beyond the viewport.", result.readerDock);
   }
-  if (result.readerDock && result.readerDock.height > Math.min(180, result.viewport.height * 0.45)) {
+  if (result.readerDock && result.viewport.width < 768 && result.readerDock.height > 64) {
+    add("reader-dock-multirow", "Mobile reader controls do not fit the reference single-row dock.", result.readerDock);
+  } else if (result.readerDock && result.readerDock.height > Math.min(180, result.viewport.height * 0.45)) {
     add("reader-dock-too-tall", "Reader control dock consumes too much viewport height.", result.readerDock);
   }
   if (result.offscreenControls.length) add("dock-controls-offscreen", "Reader controls are inaccessible outside the viewport.", result.offscreenControls);
@@ -302,6 +304,13 @@ async function main() {
           try {
             await page.goto(url, { waitUntil: "commit", timeout: 90000 });
             await page.locator("#nav-container > [role='group']").first().waitFor({ state: "visible", timeout: args.loadTimeout });
+            await page.waitForFunction(() => {
+              const content = document.querySelector("#content");
+              return !document.querySelector("[data-testid='dock-skeleton']")
+                && document.querySelectorAll("#nav-container button[data-dock-trigger]").length >= 3
+                && content
+                && getComputedStyle(content).opacity !== "0";
+            }, null, { timeout: args.loadTimeout });
             await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
             if (css) await page.addStyleTag({ content: css });
           } catch (error) {

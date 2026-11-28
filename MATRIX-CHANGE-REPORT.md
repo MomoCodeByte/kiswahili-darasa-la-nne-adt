@@ -48,13 +48,14 @@ Maagizo yanayofanana katika `pg007`, `pg027`, `pg028`, `pg038`, `pg047`, `pg075`
 
 | Eneo | Faili | Marekebisho | Hali |
 |---|---|---|---|
-| Paneli ya chini | `assets/book-consistency.css` | Paneli ya usomaji, vidhibiti vya zoezi na kitufe cha menyu vinajipanga katika mstari mmoja au miwili kulingana na upana wa skrini; hakuna kitufe kinachotoka nje ya viewport. | PASS |
+| Paneli ya chini | `assets/book-consistency.css` | Imefuata muundo wa kitabu cha rejea cha Kuandika Darasa la Pili: simu ina mstari mmoja wa pikseli 52 wenye menyu, nyuma, namba ya ukurasa, mbele na menyu ya ufikivu; kuanzia pikseli 768 paneli kamili hubaki mstari mmoja. | PASS |
+| Zana za simu | `assets/accessibility-foundation.js` | Kamusi, usomaji wa sauti, lugha ya ishara, lugha na mipangilio zimehamishwa kwenye toolbar inayofunguliwa kwa kitufe cha ufikivu ili zisitoweke wakati paneli kuu imefupishwa. Escape na kubadilisha ukubwa hufunga toolbar hiyo kwa usahihi. | PASS |
 | Maudhui ya ukurasa | `assets/book-consistency.css` | Jedwali, sehemu za kujaza, lebo, flex layouts na maandishi marefu sasa hupungua, hufungika au kuscroll ndani ya kontena bila kuongeza horizontal overflow. | PASS |
 | Nafasi ya mwisho | `assets/book-consistency.css` | Safe-area na nafasi ya chini zimeongezwa ili maudhui ya mwisho yaweze kusogezwa juu ya paneli za kudumu. | PASS |
 | Ukurasa uliokatika | `pg010_sec001.html` | HTML iliyokuwa imekatika katikati ya CSS imerejeshwa ikiwa kamili pamoja na scripts za reader. | PASS |
 | Uanzishaji wa reader | `assets/inclusive-language.js` | Observer ya marekebisho ya lugha imewekewa debounce na hutenganishwa wakati wa mabadiliko yake mwenyewe ili isizuie paneli ya chini. | PASS |
 | Offline startup | `assets/offline-preloader.js`, `assets/offline-preloader-data.js`, `assets/offline-timecodes.js` | Data kubwa ya offline na timecodes sasa hupakiwa tu kwenye `file://`; toleo la mtandaoni halipotezi muda ku-parse cache isiyotumika. | PASS |
-| Ukaguzi wa kurudia | `tools/audit_responsive_reader.mjs` | Ukaguzi wa viewport, overflow, touch targets, dock overlap na bottom clearance umeongezwa kwa matumizi ya baadae. | PASS |
+| Ukaguzi wa kurudia | `tools/audit_responsive_reader.mjs` | Ukaguzi unasubiri loading skeleton iondoke, kisha hukagua viewport, mstari mmoja wa simu, overflow, touch targets, dock overlap na bottom clearance. | PASS |
 
 ## Uthibitishaji
 
@@ -62,6 +63,7 @@ Maagizo yanayofanana katika `pg007`, `pg027`, `pg028`, `pg038`, `pg047`, `pg075`
 - Hakuna duplicate HTML IDs kwenye kurasa za matrix.
 - UI imehakikiwa kwa maandishi jumuishi, jedwali la chaguo 7, NDIYO/HAPANA, shairi, vitendawili 10 na msamiati wa maneno 6.
 - `pg043_sec001.html` imehakikiwa kwenye viewport ya simu ya 390 × 844 bila mgongano kati ya swali la mwisho, kitufe cha Tuma na urambazaji.
+- Paneli ya rejea ya `pg016_sec002.html` imepimwa: urefu wa pikseli 52 kwenye 320/390 na pikseli 60 kwenye 768/1280. Paneli hii sasa ina vipimo na mpangilio huohuo.
 - Kurasa 193 zilizochapishwa zimehakikiwa kwenye viewport nne: 320 × 568, 390 × 844, 768 × 1024 na 1280 × 800. Vipimo 772 vimepita bila finding ya responsiveness.
 - Uendeshaji wa `file://` umehakikiwa kwenye 390 × 844: reader imekamilisha loading, paneli ya chini imebaki ndani ya viewport, hakuna horizontal overflow, na timecodes za offline zimepakiwa bila JavaScript error.
 - Jedwali zote mbili za `pg011_sec001.html` zimehakikiwa katika DOM iliyotolewa: zina vichwa vya safu, vichwa vya mistari na uhusiano wa `headers` kwa seli za data na vidhibiti.

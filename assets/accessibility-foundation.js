@@ -84,6 +84,65 @@
     attributeFilter: ['aria-label']
   });
 
+  const mobileToolsSelector = '#nav-container > [role="group"][class~="bottom-0"] > .order-3';
+  const mobileToolsTrigger = `${mobileToolsSelector} > button:last-child`;
+  const mobileToolsAreOpen = () => document.body.dataset.mobileReaderTools === 'open';
+
+  const closeMobileReaderTools = ({ restoreFocus = true } = {}) => {
+    if (!mobileToolsAreOpen()) return;
+    const trigger = document.querySelector(mobileToolsTrigger);
+    document.body.removeAttribute('data-mobile-reader-tools');
+    trigger?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) trigger?.focus();
+  };
+
+  document.addEventListener('click', (event) => {
+    if (window.innerWidth >= 768) return;
+    const trigger = event.target.closest?.(mobileToolsTrigger);
+    if (!trigger) return;
+
+    if (mobileToolsAreOpen()) {
+      closeMobileReaderTools({ restoreFocus: false });
+      return;
+    }
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const tools = trigger.parentElement;
+    if (tools) {
+      tools.id ||= 'adt-mobile-reader-tools';
+      tools.setAttribute('role', 'toolbar');
+      tools.setAttribute('aria-label', 'Zana za kisomaji');
+      trigger.setAttribute('aria-controls', tools.id);
+    }
+    trigger.setAttribute('aria-expanded', 'true');
+    document.body.dataset.mobileReaderTools = 'open';
+    window.setTimeout(() => tools?.querySelector('button:not(:last-child)')?.focus(), 0);
+  }, true);
+
+  document.addEventListener('click', (event) => {
+    if (!mobileToolsAreOpen()) return;
+    const tools = document.querySelector(mobileToolsSelector);
+    if (!tools || !tools.contains(event.target)) {
+      closeMobileReaderTools({ restoreFocus: false });
+      return;
+    }
+    if (event.target.closest('button:not(:last-child)')) {
+      closeMobileReaderTools({ restoreFocus: false });
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileToolsAreOpen()) {
+      event.preventDefault();
+      closeMobileReaderTools();
+    }
+  }, true);
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) closeMobileReaderTools({ restoreFocus: false });
+  });
+
   const style = document.createElement('style');
   style.id = 'adt-accessibility-focus-styles';
   style.textContent = `
