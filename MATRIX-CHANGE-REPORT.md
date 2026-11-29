@@ -57,7 +57,8 @@ Maagizo yanayofanana katika `pg007`, `pg027`, `pg028`, `pg038`, `pg047`, `pg075`
 | Offline startup | `assets/offline-preloader.js`, `assets/offline-preloader-data.js`, `assets/offline-timecodes.js` | Data kubwa ya offline na timecodes sasa hupakiwa tu kwenye `file://`; toleo la mtandaoni halipotezi muda ku-parse cache isiyotumika. | PASS |
 | Ukaguzi wa kurudia | `tools/audit_responsive_reader.mjs` | Ukaguzi unasubiri loading skeleton iondoke, kisha hukagua viewport, mstari mmoja wa simu, overflow, touch targets, dock overlap na bottom clearance. | PASS |
 | Urambazaji wa orodha | `pg003_sec001.html` hadi `pg009_sec001.html` | `page-section-id` saba zilizokuwa nyuma kwa ukurasa mmoja zimesawazishwa na nafasi zao halisi katika `pages.json`; vipengee vya orodha sasa hufungua ukurasa uliokusudiwa na namba sahihi. | PASS |
-| Video za lugha ya alama | `content/i18n/sw-TZ/videos.json`, `assets/interface_translations/sw-TZ/interface_translations.json` | Marejeo 25 yaliyokuwa yakielekea MP4 tupu za baiti sifuri, yakiwemo ya kurasa 8 na 9, yameondolewa ili reader ionyeshe hali wazi ya Kiswahili badala ya kicheza-video kilichoharibika. Video halisi zinahitaji MP4 chanzo zisizo tupu. | PARTIAL |
+| Mpangilio wa video za lugha ya alama | `content/i18n/sw-TZ/videos.json` | Ukurasa wa reader 10 umeachwa bila video kama ulivyoagizwa. Kuanzia ukurasa 11 hadi 192, kila video halali imehamishwa mbele kwa ukurasa mmoja: kwa mfano ukurasa 11 sasa unatumia `page_10.mp4`, ukurasa 12 unatumia `page_11.mp4`, na ukurasa 192 unatumia `page_191.mp4`. | PASS |
+| Video chanzo zisizopatikana | `content/i18n/sw-TZ/videos.json`, `assets/interface_translations/sw-TZ/interface_translations.json` | Marejeo yanayolingana na MP4 tupu za baiti sifuri, yakiwemo ya kurasa za awali 8 na 9, yameachwa bila mapping ili reader ionyeshe hali wazi ya Kiswahili badala ya kicheza-video kilichoharibika. Video hizo zinahitaji MP4 chanzo zisizo tupu. | PARTIAL |
 
 ## Uthibitishaji
 
