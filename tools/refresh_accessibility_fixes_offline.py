@@ -14,6 +14,7 @@ TIMECODE_KEY = "./content/i18n/sw-TZ/timecode/timecode_output.json"
 JSON_RESOURCES = (
     "assets/config.json",
     "assets/interface_translations/sw-TZ/interface_translations.json",
+    "content/i18n/sw-TZ/videos.json",
 )
 
 TEXT_RESOURCES = (
@@ -21,6 +22,13 @@ TEXT_RESOURCES = (
     "assets/table-accessibility.js",
     "assets/inclusive-language.js",
     "assets/accessibility-foundation.js",
+    "pg003_sec001.html",
+    "pg004_sec001.html",
+    "pg005_sec001.html",
+    "pg006_sec001.html",
+    "pg007_sec001.html",
+    "pg008_sec001.html",
+    "pg009_sec001.html",
     "pg010_sec001.html",
     "pg011_sec001.html",
     "pg043_sec001.html",

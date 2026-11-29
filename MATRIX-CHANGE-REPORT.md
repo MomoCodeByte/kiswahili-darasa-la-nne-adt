@@ -56,6 +56,8 @@ Maagizo yanayofanana katika `pg007`, `pg027`, `pg028`, `pg038`, `pg047`, `pg075`
 | Uanzishaji wa reader | `assets/inclusive-language.js` | Observer ya marekebisho ya lugha imewekewa debounce na hutenganishwa wakati wa mabadiliko yake mwenyewe ili isizuie paneli ya chini. | PASS |
 | Offline startup | `assets/offline-preloader.js`, `assets/offline-preloader-data.js`, `assets/offline-timecodes.js` | Data kubwa ya offline na timecodes sasa hupakiwa tu kwenye `file://`; toleo la mtandaoni halipotezi muda ku-parse cache isiyotumika. | PASS |
 | Ukaguzi wa kurudia | `tools/audit_responsive_reader.mjs` | Ukaguzi unasubiri loading skeleton iondoke, kisha hukagua viewport, mstari mmoja wa simu, overflow, touch targets, dock overlap na bottom clearance. | PASS |
+| Urambazaji wa orodha | `pg003_sec001.html` hadi `pg009_sec001.html` | `page-section-id` saba zilizokuwa nyuma kwa ukurasa mmoja zimesawazishwa na nafasi zao halisi katika `pages.json`; vipengee vya orodha sasa hufungua ukurasa uliokusudiwa na namba sahihi. | PASS |
+| Video za lugha ya alama | `content/i18n/sw-TZ/videos.json`, `assets/interface_translations/sw-TZ/interface_translations.json` | Marejeo 25 yaliyokuwa yakielekea MP4 tupu za baiti sifuri, yakiwemo ya kurasa 8 na 9, yameondolewa ili reader ionyeshe hali wazi ya Kiswahili badala ya kicheza-video kilichoharibika. Video halisi zinahitaji MP4 chanzo zisizo tupu. | PARTIAL |
 
 ## Uthibitishaji
 
