@@ -1,4 +1,5 @@
 {
+  "video-1": "reader_page_1_cover.mp4",
   "video-2": "page_1.mp4",
   "video-3": "page_2.mp4",
   "video-4": "page_3.mp4",
@@ -6,6 +7,8 @@
   "video-6": "page_5.mp4",
   "video-7": "page_6.mp4",
   "video-8": "page_7.mp4",
+  "video-9": "reader_page_9_supplied.mp4",
+  "video-10": "reader_page_10_supplied.mp4",
   "video-11": "page_10.mp4",
   "video-12": "page_11.mp4",
   "video-13": "page_12.mp4",
@@ -164,5 +167,6 @@
   "video-189": "page_188.mp4",
   "video-190": "page_189.mp4",
   "video-191": "page_190.mp4",
-  "video-192": "page_191.mp4"
+  "video-192": "page_191.mp4",
+  "video-193": "reader_page_193_cover.mp4"
 }
