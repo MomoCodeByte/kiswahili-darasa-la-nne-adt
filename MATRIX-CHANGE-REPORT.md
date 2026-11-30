@@ -57,8 +57,8 @@ Maagizo yanayofanana katika `pg007`, `pg027`, `pg028`, `pg038`, `pg047`, `pg075`
 | Offline startup | `assets/offline-preloader.js`, `assets/offline-preloader-data.js`, `assets/offline-timecodes.js` | Data kubwa ya offline na timecodes sasa hupakiwa tu kwenye `file://`; toleo la mtandaoni halipotezi muda ku-parse cache isiyotumika. | PASS |
 | Ukaguzi wa kurudia | `tools/audit_responsive_reader.mjs` | Ukaguzi unasubiri loading skeleton iondoke, kisha hukagua viewport, mstari mmoja wa simu, overflow, touch targets, dock overlap na bottom clearance. | PASS |
 | Urambazaji wa orodha | `pg003_sec001.html` hadi `pg009_sec001.html` | `page-section-id` saba zilizokuwa nyuma kwa ukurasa mmoja zimesawazishwa na nafasi zao halisi katika `pages.json`; vipengee vya orodha sasa hufungua ukurasa uliokusudiwa na namba sahihi. | PASS |
-| Mpangilio wa video za lugha ya alama | `content/i18n/sw-TZ/videos.json` | Video 22 zilizotolewa kwa kurasa zilizokuwa tupu—75, 77–79, 81–93, 95–97 na 99–100—zimebanwa na kuongezwa kwenye kurasa zake. Video za kurasa 76, 80, 94 na 98 hazikuguswa kwa sababu tayari zilikuwa na mapping halali. Mpangilio uliorekebishwa wa kurasa nyingine umehifadhiwa. | PASS |
-| Video chanzo kisichopatikana | `content/i18n/sw-TZ/videos.json`, `assets/interface_translations/sw-TZ/interface_translations.json` | Ukurasa 66 pekee bado hauna video inayoweza kuchezwa kwa sababu MP4 yake ya awali ni tupu ya baiti sifuri. Umeachwa bila mapping ili reader ionyeshe hali wazi ya Kiswahili badala ya kicheza-video kilichoharibika. | PARTIAL |
+| Mpangilio wa video za lugha ya alama | `content/i18n/sw-TZ/videos.json` | Video 22 zilizotolewa kwa kurasa zilizokuwa tupu—75, 77–79, 81–93, 95–97 na 99–100—zimebanwa na kuongezwa kwenye kurasa zake. Video ya ukurasa 66 pia imebanwa na kuongezwa kwenye ukurasa wake. Video za kurasa 76, 80, 94 na 98 hazikuguswa kwa sababu tayari zilikuwa na mapping halali. | PASS |
+| Ufunikaji wa video za lugha ya alama | `content/i18n/sw-TZ/videos.json` | Kurasa zote 193 sasa zina mapping ya video inayolenga MP4 halali, isiyo tupu. | PASS |
 
 ## Uthibitishaji
 
